@@ -6,4 +6,6 @@ fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(path.join(dist, "content"), { recursive: true });
 fs.copyFileSync(path.join(root, "index.html"), path.join(dist, "index.html"));
 fs.copyFileSync(path.join(root, "content/demo.json"), path.join(dist, "content/demo.json"));
+fs.copyFileSync(path.join(root, "LICENSE"), path.join(dist, "LICENSE"));
+fs.copyFileSync(path.join(root, "DIST-LICENSE-SCOPE.txt"), path.join(dist, "DIST-LICENSE-SCOPE.txt"));
 console.log("Built Duet browser artifact");

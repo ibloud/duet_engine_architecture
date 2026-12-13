@@ -1,0 +1,3 @@
+Distribution license scope
+
+The accompanying LICENSE applies to the software code in this package, consistent with the repository README. It does not relicense Veiled Dominion lore, characters, or narrative content. This notice does not change or determine the separate rights status of content/demo.json; that file's status remains architecture-lab-extraction.
