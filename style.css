@@ -1,0 +1,355 @@
+:root {
+    --black-void: #050505;
+    --black-obsidian: #1a1a1a;
+    --white-pure: #ffffff;
+    --grey-200: #e0e0e0;
+    --text-muted: #b6b6b6;
+    --grey-700: #333333;
+    --amber-light: #d4a853;
+    --amber-glow-08: rgba(212,168,83,0.08);
+    --amber-glow-10: rgba(212,168,83,0.10);
+    --amber-glow-30: rgba(212,168,83,0.3);
+    --border-hairline: #1a1a1a;
+    --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --reading-size: 1.25rem;
+    --reading-leading: 1.7;
+    --control-size: 1.25rem;
+    --font-mono: 'SF Mono', 'Menlo', 'Consolas', monospace;
+}
+* { box-sizing: border-box; }
+body {
+    font-size: var(--reading-size);
+    line-height: var(--reading-leading);
+    overflow-wrap: anywhere;
+    font-family: var(--font-sans);
+    background: var(--black-void);
+    color: var(--grey-200);
+    margin: 0;
+}
+/* Page shell - keeps line lengths readable and centers the whole
+   experience instead of hugging the browser's left edge. */
+.page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 32px 20px 48px;
+}
+
+/* ==========================================================================
+   HERO / LANDING HEADER
+   Purely additive framing above the existing game - no game markup or
+   logic below this point is touched. Gives first-time visitors (jam
+   participants, junior devs) a 10-second orientation before the
+   command input, instead of dropping them straight into a raw input box.
+   ========================================================================== */
+.hero {
+    padding-bottom: 20px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--border-hairline);
+}
+.hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--amber-light);
+    margin: 0 0 8px 0;
+}
+.hero h1 {
+    font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+    line-height: 1.2;
+    font-weight: 300;
+    color: var(--white-pure);
+    text-shadow: 0 0 20px var(--amber-glow-30);
+    margin: 0 0 10px 0;
+    letter-spacing: -0.01em;
+}
+.hero p.tagline {
+    font-size: var(--reading-size);
+    line-height: var(--reading-leading);
+    opacity: 0.85;
+    max-width: 60ch;
+    margin: 0 0 16px 0;
+}
+.hero-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    font-family: var(--font-mono);
+    font-size: 1.125rem;
+}
+.hero-nav a {
+    color: var(--white-pure);
+    opacity: 0.75;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+}
+.hero-nav a:hover {
+    opacity: 1;
+    border-bottom-color: var(--amber-light);
+}
+.quickstart {
+    background: var(--black-obsidian);
+    border-left: 2px solid var(--amber-light);
+    padding: 10px 14px;
+    font-size: var(--reading-size);
+    line-height: var(--reading-leading);
+    margin-top: 16px;
+}
+.quickstart kbd {
+    background: var(--black-void);
+    border: 1px solid var(--grey-700);
+    padding: 1px 6px;
+    font-family: var(--font-mono);
+}
+
+/* Visual representation for sighted devs/testers. Fully hidden from screen readers. */
+#visual-board {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-rows: repeat(8, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--black-obsidian);
+    border: 2px solid var(--black-obsidian);
+    width: min(100%, 331px);
+    aspect-ratio: 1;
+    margin-bottom: 20px;
+}
+.sq {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    position: relative;
+}
+/* Eight grid tracks share available width at 320px. */
+@media (max-width: 400px) {
+    .sq { font-size: 20px; }
+}
+/* Two brand darks, not wood tones - board stays in the monochromatic family */
+.sq.light { background: var(--black-obsidian); color: var(--white-pure); }
+.sq.dark { background: var(--black-void); color: var(--white-pure); }
+/* Radius of Ruin / Sanctuary: single-accent amber wash with a slow
+   breathing pulse, matching the design system's one-accent-color rule
+   (no separate red/gold indicator colors) and its Ruin/Sanctuary
+   breathing technique. Shape as well as color carries the meaning so
+   it still reads for colorblind or grayscale viewing. */
+.sq.ruin {
+    background: var(--amber-glow-10);
+    animation: ruin-breathe var(--ruin-duration, 3.2s) ease-in-out infinite;
+}
+.sq.sanctuary {
+    background: rgba(102,102,102,0.10);
+    animation: sanctuary-breathe var(--sanctuary-duration, 4.5s) ease-in-out infinite;
+}
+@keyframes ruin-breathe {
+    0%, 100% { background-color: var(--amber-glow-10); }
+    50% { background-color: rgba(212,168,83, var(--ruin-peak, 0.18)); }
+}
+@keyframes sanctuary-breathe {
+    0%, 100% { background-color: rgba(102,102,102,0.10); }
+    50% { background-color: rgba(102,102,102, var(--sanctuary-peak, 0.14)); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .sq.ruin { animation: none; background: var(--amber-glow-10); }
+    .sq.sanctuary { animation: none; background: rgba(102,102,102,0.10); }
+}
+/* Veiled: 45-degree diagonal hatch, per the design system's Veil State Pattern -
+   a flat gray fill was a placeholder, not the spec */
+.sq.veiled {
+    background-color: var(--black-obsidian) !important;
+    background-image: repeating-linear-gradient(
+        45deg,
+        rgba(224,224,224,0.08) 0px,
+        rgba(224,224,224,0.08) 2px,
+        transparent 2px,
+        transparent 10px
+    ) !important;
+    color: rgba(224,224,224,0.6) !important;
+}
+
+/* Accessibility: Screen Reader Only Live Region */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+.controls {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+}
+input, button, select {
+    font-size: var(--control-size);
+    line-height: 1.4;
+    min-block-size: max(3rem, 48px);
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    padding: 0.625rem;
+    background: var(--black-obsidian);
+    color: var(--white-pure);
+    border: 1px solid var(--text-muted);
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+input { inline-size: min(100%, 24ch); }
+button, select { cursor: pointer; }
+select { appearance: auto; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+    outline: 3px solid var(--amber-light);
+    outline-offset: 3px;
+}
+.controls-row button[onclick="processCommand()"] { border-color: var(--amber-light); }
+button:hover, select:hover { border-color: var(--amber-light); }
+#legend {
+    font-family: var(--font-mono);
+    font-size: var(--reading-size);
+    color: var(--text-muted);
+    margin: 6px 0 14px 0;
+}
+#legend kbd {
+    background: var(--black-obsidian);
+    border: 1px solid var(--grey-700);
+    padding: 1px 6px;
+    font-family: inherit;
+}
+/* Click-to-select highlight for sighted mouse/keyboard users - purely additive,
+   screen readers never see this board (aria-hidden), so this doesn't touch
+   or complicate the accessible input path at all. */
+.sq { cursor: pointer; }
+.sq.selected { box-shadow: inset 0 0 0 1px var(--text-muted); }
+#log {
+    white-space: pre-wrap;
+    background: var(--black-obsidian);
+    color: var(--grey-200);
+    padding: 14px;
+    border: 1px solid var(--border-hairline);
+    border-radius: 0; /* doc rejects rounded/soft treatments in favor of flat structural edges */
+    max-height: 200px;
+    overflow-y: auto;
+    font-family: var(--font-mono); /* Data/Logs typeface per the doc's typography hierarchy */
+    font-size: 13px;
+}
+/* Accessible counterpart to #log: a real, focusable, navigable list (not
+   aria-hidden) so screen reader users can review move history item by item,
+   the same way sighted users can scroll the visual log. */
+.history-log {
+    max-height: 15rem;
+    overflow-y: auto;
+    margin: 0;
+    padding-left: 1.4em;
+    font-family: var(--font-mono);
+    font-size: var(--reading-size);
+    line-height: var(--reading-leading);
+    color: var(--grey-200);
+}
+.history-log:empty::before {
+    content: "No moves yet.\A Click a piece to begin.";
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+    display: block;
+    text-align: center;
+    padding: 12px 0;
+}
+.history-log li { margin: 2px 0; }
+.panel {
+    background: transparent;
+    border: 1px solid var(--border-hairline);
+    padding: 20px;
+    margin: 20px 0;
+    max-width: 640px;
+}
+.panel h2 {
+    font-size: 1.375rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-left: 2px solid var(--amber-light);
+    padding-left: 8px;
+    margin: 0 0 10px 0;
+    font-weight: 400;
+}
+.panel h3 {
+    font-size: 1.25rem;
+    line-height: 1.35;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--amber-light);
+    margin: 14px 0 4px 0;
+    font-weight: 400;
+}
+.panel p { font-size: var(--reading-size); line-height: var(--reading-leading); margin: 4px 0; }
+.support-option {
+    padding-top: 12px;
+    margin-top: 12px;
+    border-top: 1px solid var(--border-hairline);
+}
+.support-option:first-of-type { border-top: none; margin-top: 4px; padding-top: 4px; }
+#rpgactor-status {
+    font-family: var(--font-mono);
+    font-size: var(--reading-size);
+    line-height: var(--reading-leading);
+    margin-top: 8px;
+}
+#rpgactor-stats dl { margin: 8px 0 0 0; }
+#rpgactor-stats dt { color: var(--amber-light); font-size: var(--reading-size); margin-top: 6px; }
+#rpgactor-stats dd { margin: 0 0 0 0; font-size: var(--reading-size); }
+
+/* Collapsible secondary-content disclosures (Lore / rpg.actor Character
+   Lookup / Ways to Support) — native <details>/<summary>, collapsed by
+   default. Summary styled to match the existing .panel h2 treatment so
+   it reads the same as the rest of the design system. */
+details.panel { padding: 0; }
+details.panel > summary {
+    display: list-item;
+    cursor: pointer;
+    padding: 20px;
+    min-block-size: max(3rem, 48px);
+    font-size: 1.375rem;
+    line-height: 1.35;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-left: 2px solid var(--amber-light);
+    font-weight: 400;
+    color: var(--grey-200);
+    list-style: revert;
+}
+details.panel > summary:hover { color: var(--amber-light); }
+details.panel[open] > summary {
+    border-bottom: 1px solid var(--border-hairline);
+}
+details.panel > .details-body {
+    padding: 20px;
+}
+
+footer {
+    margin-top: 36px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-hairline);
+    color: var(--grey-200);
+    font-size: var(--reading-size);
+    line-height: var(--reading-leading);
+}
+footer a {
+    color: inherit;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: max(3rem, 48px);
+    text-decoration: underline;
+}

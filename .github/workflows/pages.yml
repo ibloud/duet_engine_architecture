@@ -28,6 +28,12 @@ jobs:
       - run: npm run validate
       - run: npm test
       - run: npm run build
+      # Existing public sharing image only; do not add to itch distribution.
+      - name: Include existing social preview in Pages artifact
+        run: |
+          mkdir -p dist/assets
+          cp assets/social-preview.png dist/assets/social-preview.png
+          test -s dist/assets/social-preview.png
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
